@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante - Taller de Listas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f1419;
+      --bg-card: #1a2332;
+      --bg-elevated: #243044;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --success: #22c55e;
+      --warning: #eab308;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .flow-badge {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--bg-elevated);
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1rem 1.25rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .card-header .icon {
+      font-size: 1.1rem;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .menu-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .menu-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .menu-item .name { font-weight: 600; font-size: 0.95rem; }
+    .menu-item .price { color: var(--accent); font-size: 0.85rem; margin-top: 0.25rem; }
+
+    .order-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 0.6rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .orden-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .orden-item:last-child { margin-bottom: 0; }
+
+    .orden-info { flex: 1; }
+    .orden-id { font-weight: 600; color: var(--accent); }
+    .orden-mesa { font-size: 0.85rem; color: var(--text-muted); }
+    .orden-estado {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .estado-recibida { background: #3b82f620; color: #60a5fa; }
+    .estado-en_cocina { background: #f59e0b20; color: #fbbf24; }
+    .estado-elaborada { background: #22c55e20; color: #4ade80; }
+    .estado-servida { background: #8b5cf620; color: #a78bfa; }
+    .estado-cobrada { background: #64748b40; color: #94a3b8; }
+
+    .orden-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .log {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .log-entry {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .log-entry:last-child { border-bottom: none; }
+    .log-entry .time { color: #64748b; margin-right: 0.5rem; }
+
+    .boleta {
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .boleta-linea {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .boleta-total {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 2px solid var(--accent);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .empty-state {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .carrito-items {
+      margin-bottom: 1rem;
+    }
+
+    .carrito-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .carrito-item .remove {
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem;
+    }
+
+    .carrito-item .remove:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>Restaurante — Proceso de Orden</h1>
+      <p class="subtitle">Taller de LISTAS · Diagrama de procesos</p>
+      <span class="flow-badge">Cliente → Mozo → Cocina → Caja</span>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-header"><span class="icon">📋</span> Menú</div>
+        <div class="card-body">
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="icon">🛒</span> Cliente — Solicitar pedido</div>
+        <div class="card-body">
+          <div class="order-form">
+            <div class="form-row">
+              <div class="form-group" style="flex: 0 0 100px;">
+                <label>Mesa</label>
+                <input type="number" id="inputMesa" value="1" min="1" max="99">
+              </div>
+            </div>
+            <div class="carrito-items" id="carrito"></div>
+            <p class="empty-state" id="carritoEmpty">Clic en un plato del menú para agregar</p>
+            <div class="form-row">
+              <button class="btn btn-primary" id="btnSolicitar">Solicitar pedido</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="icon">🧑‍🍳</span> Mozo / Cocina — Órdenes activas</div>
+        <div class="card-body" id="ordenesActivas">
+          <p class="empty-state">No hay órdenes activas</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="icon">⏳</span> Cocina — En elaboración</div>
+        <div class="card-body" id="pedidosCocina">
+          <p class="empty-state">No hay pedidos en cocina</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="icon">💰</span> Caja — Cuenta y pago</div>
+        <div class="card-body" id="cajaPanel">
+          <p class="empty-state">Solicite la cuenta desde una orden servida</p>
+        </div>
+      </div>
+
+      <div class="card card-wide">
+        <div class="card-header"><span class="icon">📜</span> Registro de actividad</div>
+        <div class="card-body">
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/app.js"></script>
+</body>
+</html>
